@@ -1,0 +1,24 @@
+Sistema de gestão financeira
+
+- Login
+- Cadastrar contas bancarias -> separar o que tem em cada, questão de saldos, investimentos.
+- Fazer separação por contas?
+- Ter opção de lançamentos de parcelas -> fazer calculo automático -> aba separada ou junto no lançamento direto?
+- tela para cadastro de assinaturas -> Gera pagamentos automáticos (poder definir data inicio e data fim) -> exemplo: Netflix, Gympass, Disney...
+- Dashboard com resumos mensais, anuais, trimestrais, etc...
+- Tela igual cofres do nubank para investimentos -> com calculo do rendimento de investimentos da SELIC -> calcular o líquido também (ver como é feito o calculo)
+
+
+- Usar como base minha planilha atual de controle financeiro
+
+
+
+O que precisa ter no campo de lançamento:
+data compra | tipo (receita (entrada) / despesa (saída) | Banco | Categoria | Descrição | Valor (R$) | Forma de Pagamento (se for parcelado, gerar outros lançamentos automáticos - Criar modal para colocar a quantidade de parcelas) | Ano (automátio) | Mês (automático)
+
+Tela separada para investimentos. Gerar o lançamento automático na tela de lançamentos
+Fazer cálculos de rendimentos automáticos -> apenas para investimentos de renda fixa, rendendo porcentagem do CDI. Os outros, gerar alguma forma para colocar o rendimento.
+
+
+-- implementação futura -> I.A para poder transcrever o que a pessoa fala sobre o gasto. ex "Fiz uma compra de r$ 10,99 no supermercado" - ela deve ser capaz de fazer as separações corretas no lançamento.
+
