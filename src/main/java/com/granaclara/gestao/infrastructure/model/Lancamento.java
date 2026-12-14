@@ -51,6 +51,7 @@ public class Lancamento {
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
 
     public void alterarValor(BigDecimal novoValor) {
