@@ -30,7 +30,7 @@ public class Categoria {
     private Usuario usuario;
 
     public void alterarDados(Categoria alterado) {
-        if (this.nome.equals(alterado.getNome()) && this.tipoCategoria.equals(alterado.getTipoCategoria())) throw new CategoriaException("Categoria ja existe");
+        if (this.nome.equals(alterado.getNome()) && this.tipoCategoria.equals(alterado.getTipoCategoria())) throw new CategoriaException("Ja existe outra categoria igual");
         this.nome = alterado.getNome();
         this.tipoCategoria = alterado.getTipoCategoria();
     }
