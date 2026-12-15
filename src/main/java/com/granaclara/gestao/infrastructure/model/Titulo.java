@@ -39,8 +39,8 @@ public class Titulo {
 
 
     public void alterarDataPagamento(LocalDate novaData) {
-        if (novaData.isBefore(lancamento.getDataLancamento())) throw new TituloException("Não é possível fazer um pagamento antes da data de lançamento");
         if (novaData == null) throw new TituloException("Não é possível definir uma data de pagamento nula");
+        if (novaData.isBefore(lancamento.getDataLancamento())) throw new TituloException("Não é possível fazer um pagamento antes da data de lançamento");
         this.data_pagamento = novaData;
     }
 

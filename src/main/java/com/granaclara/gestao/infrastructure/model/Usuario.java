@@ -38,14 +38,14 @@ public class Usuario implements UserDetails {
 
     private static final Pattern ESPECIAIS = Pattern.compile("[!@#$%&*?]");
     private static final Pattern NUMEROS = Pattern.compile("[0123456789]");
-    boolean temEspecial = ESPECIAIS.matcher(senha).find();
-    boolean temNumero = NUMEROS.matcher(senha).find();
 
     public Usuario() {
     }
 
     public void validaSenha(String senha) {
-        if (this.senha.length() < 8 || !temEspecial || !temNumero || this.senha == null) {
+        if (senha == null || senha.length() < 8
+                || !ESPECIAIS.matcher(senha).find()
+                || !NUMEROS.matcher(senha).find()) {
             throw new SenhaInvalidaException();
         }
     }

@@ -55,9 +55,14 @@ public class Lancamento {
     private Usuario usuario;
 
     public void alterarValor(BigDecimal novoValor) {
-        if (novoValor.compareTo(BigDecimal.ZERO) <= 0) throw new ValorException("Valor não pode ser menor ou igual a 0");
         if (novoValor == null) throw new ValorException("Valor não pode ser null");
+        if (novoValor.compareTo(BigDecimal.ZERO) <= 0) throw new ValorException("Valor não pode ser menor ou igual a 0");
         this.valor = novoValor;
+    }
+
+    public void defineValor(BigDecimal valor) {
+        if (valor.compareTo(BigDecimal.ZERO) <= 0) throw new ValorException("Valor não pode ser menor ou igual a 0");
+        this.valor = valor;
     }
 
     public void alterarCategoria(Categoria novaCategoria) {

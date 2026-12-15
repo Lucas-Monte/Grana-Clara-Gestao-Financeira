@@ -40,7 +40,7 @@ public class CartaoCredito {
     private ContaBancaria contaBancaria;
 
 
-    public void aumentarLimite(BigDecimal novoLimite) {
+    public void alterarLimite(BigDecimal novoLimite) {
         if (novoLimite == null) {
             throw new AjusteLimiteCartaoException("Novo limite não pode ser nulo");
         }
@@ -57,7 +57,7 @@ public class CartaoCredito {
     }
 
     public void comprar(BigDecimal valor) {
-        if (this.limiteUtilizado.add(valor).compareTo(limite) < 0) throw new LimiteInsuficienteException();
+        if (this.limiteUtilizado.add(valor).compareTo(limite) > 0) throw new LimiteInsuficienteException();
 
         this.limiteUtilizado = limiteUtilizado.add(valor);
     }
@@ -67,8 +67,8 @@ public class CartaoCredito {
     }
 
     public void pagarFatura(BigDecimal valor) {
-        if (valor.compareTo(limiteUtilizado) > 0) throw new PagamentoFaturaException("O valor não pode ser maior que o limite utilizado");
         if (valor == null) throw new PagamentoFaturaException("O valor não pode ser nulo");
+        if (valor.compareTo(limiteUtilizado) > 0) throw new PagamentoFaturaException("O valor não pode ser maior que o limite utilizado");
         if (valor.compareTo(BigDecimal.ZERO) <= 0) throw new PagamentoFaturaException("O valor não pode ser negativo ou igual igual a 0");
 
         this.limiteUtilizado = limiteUtilizado.subtract(valor);
