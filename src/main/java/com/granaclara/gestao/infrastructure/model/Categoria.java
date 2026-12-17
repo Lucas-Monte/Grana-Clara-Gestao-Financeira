@@ -15,6 +15,12 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity(name = "categoria")
+@Table(uniqueConstraints = {
+        @UniqueConstraint(
+                name = "uk_categoria_nome_tipo_usuario",
+                columnNames = {"nome", "tipo_categoria","usuario_id"}
+        )
+})
 public class Categoria {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,16 +28,35 @@ public class Categoria {
     private Long id;
     @Column(nullable = false, length = 150)
     private String nome;
-    @Column(nullable = false)
+    @Column(name = "tipo_categoria", nullable = false)
     @Enumerated(EnumType.STRING)
     private TipoCategoria tipoCategoria;
+    @Column(name = "ativo", nullable = false)
+    private Boolean ativo;
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
 
-    public void alterarDados(Categoria alterado) {
-        if (this.nome.equals(alterado.getNome()) && this.tipoCategoria.equals(alterado.getTipoCategoria())) throw new CategoriaException("Ja existe outra categoria igual");
-        this.nome = alterado.getNome();
-        this.tipoCategoria = alterado.getTipoCategoria();
+    public void alterarDados(String nome, TipoCategoria tipoCategoria) {
+        if (this.nome.equals(nome) && this.tipoCategoria.equals(tipoCategoria)) throw new CategoriaException("A categoria permanece igual");
+        this.nome = nome;
+        this.tipoCategoria = tipoCategoria;
+    }
+
+    public void desativar() {
+        if (this.ativo) {
+            this.ativo = false;
+        } else {
+            throw new CategoriaException("Categoria ja está inativa");
+        }
+
+    }
+
+    public void ativar() {
+        if (!this.ativo) {
+            this.ativo = true;
+        }else {
+            throw new CategoriaException("Categoria ja está ativa");
+        }
     }
 }

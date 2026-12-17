@@ -5,6 +5,7 @@ import com.granaclara.gestao.business.dto.Response.CategoriaResponse;
 import com.granaclara.gestao.business.service.CategoriaService;
 import com.granaclara.gestao.infrastructure.model.Usuario;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -23,31 +24,40 @@ public class CategoriaController {
 
     @PostMapping
     public ResponseEntity<CategoriaResponse> criar(@Valid @RequestBody CategoriaRequest request,
-                                              @AuthenticationPrincipal Usuario usuario) {
-        throw new UnsupportedOperationException("Não implementado");
+                                                  @AuthenticationPrincipal Usuario usuario) {
+        CategoriaResponse response = categoriaService.criar(request, usuario);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping
     public ResponseEntity<List<CategoriaResponse>> listar(@AuthenticationPrincipal Usuario usuario) {
-        throw new UnsupportedOperationException("Não implementado");
+        return ResponseEntity.ok(categoriaService.listar(usuario));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<CategoriaResponse> buscarPorId(@PathVariable Long id,
-                                                    @AuthenticationPrincipal Usuario usuario) {
-        throw new UnsupportedOperationException("Não implementado");
+                                                        @AuthenticationPrincipal Usuario usuario) {
+        return ResponseEntity.ok(categoriaService.buscarPorId(id, usuario));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<CategoriaResponse> alterar(@PathVariable Long id,
-                                                @Valid @RequestBody CategoriaRequest request,
-                                                @AuthenticationPrincipal Usuario usuario) {
-        throw new UnsupportedOperationException("Não implementado");
+                                                    @Valid @RequestBody CategoriaRequest request,
+                                                    @AuthenticationPrincipal Usuario usuario) {
+        return ResponseEntity.ok(categoriaService.alterar(id, request, usuario));
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> remover(@PathVariable Long id,
-                                        @AuthenticationPrincipal Usuario usuario) {
-        throw new UnsupportedOperationException("Não implementado");
+    @PatchMapping("/{id}/desativar")
+    public ResponseEntity<Void> desativar(@PathVariable Long id,
+                                          @AuthenticationPrincipal Usuario usuario) {
+        categoriaService.desativar(id, usuario);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}/ativar")
+    public ResponseEntity<Void> ativar(@PathVariable Long id,
+                                       @AuthenticationPrincipal Usuario usuario) {
+        categoriaService.ativar(id, usuario);
+        return ResponseEntity.noContent().build();
     }
 }
